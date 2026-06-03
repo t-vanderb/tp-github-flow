@@ -7,6 +7,7 @@ import {
   Param,
   Delete,
   ParseIntPipe,
+  ParseBoolPipe,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { TasksService } from './tasks.service';
@@ -27,9 +28,9 @@ export class TasksController {
 
   @ApiOperation({ summary: 'Récupérer toutes les tâches' })
   @ApiResponse({ status: 200, description: 'Liste des tâches' })
-  @Get()
-  findAll() {
-    return this.tasksService.findAll();
+  @Get(':done')
+  findAll(@Param('done', ParseBoolPipe) done: boolean) {
+    return this.tasksService.findAll(done);
   }
 
   @ApiOperation({ summary: 'Récupérer une tâche par ID' })
